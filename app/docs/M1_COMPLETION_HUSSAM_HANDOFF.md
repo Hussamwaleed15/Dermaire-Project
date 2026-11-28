@@ -42,8 +42,10 @@ implementation, deployment or cloud configuration is authorized by this document
 
 ## Policy document and coordinated release
 
-Existing F8 policy integration is on PR7/8. This M1 branch stays stacked on PR9;
-it does not copy those unrelated changes or activate their compile-time rollout.
+Existing F8 policy integration is on PR7/8. This M1 branch now targets `main`
+directly (reconciled 2026-11-28; authoritative main
+2abe15ecd3a08099096953d45b489a85373864b2); it is 0 commits behind main and does
+not copy those unrelated changes or activate their compile-time rollout.
 Legacy server-backed safety acceptance/profile hydration remain unchanged.
 
 Amr/owner must supply approved policy content, rendering format, stable HTTPS URL,

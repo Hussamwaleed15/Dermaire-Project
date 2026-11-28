@@ -4,12 +4,22 @@
 
 ## A. Exact revisions and scope
 
+> **Reconciliation update (2026-11-28):** codex/flutter-m1-remaining-implementation
+> has been reconciled onto `main`. Authoritative main as of reconciliation:
+> **2abe15ecd3a08099096953d45b489a85373864b2**. The branch now **targets main
+> directly** (not PR9). It is 0 commits behind main. The pre-documentation-fix
+> reconciled source HEAD is e5fc2ecb4e57747bb3bc20c671dde395dfc6b655. The previous
+> synthetic merge SHA is 66a871b86d8bb38a21cd7258db75680935d2bf22. Fresh CI on the
+> new documentation HEAD is required before merge.
+
 - Repository: Hussamwaleed15/Dermaire-Project.
-- Verified main: b995873f2b76e0c37a08f23fbf40322174aba6fe.
-- PR9 head/base:83e00a019689b1ff55dc4dc959ab860f9b60c781 /
-  b995873f2b76e0c37a08f23fbf40322174aba6fe. OPEN/draft at inspection.
-- New branch: codex/flutter-m1-remaining-implementation; starts at that exact PR9
-  head and targets its branch, preserving ancestry. No edits to PR6–9 refs.
+- Authoritative main (at reconciliation, 2026-11-28):
+  2abe15ecd3a08099096953d45b489a85373864b2.
+- Historical origin context (2026-11-14): branch was initially stacked on PR9 head
+  83e00a019689b1ff55dc4dc959ab860f9b60c781 /
+  base b995873f2b76e0c37a08f23fbf40322174aba6fe. Retained as audit history only.
+- Current branch: codex/flutter-m1-remaining-implementation; targets main.
+  No edits to PR6–9 refs.
 - PR8 head a14cd11185816e18befcb90943563346cec5573f; PR7 head5d855b49;
   PR6 head25b0e1f9. F8 code was inspected, not duplicated or silently imported.
 - Master Plan §§5,7.1,7.6,9.1,11,12,14 M1,15 and app/AGENTS.md govern this task.
@@ -120,27 +130,44 @@ F8 compatibility is tested in a disposable source copy: archive exact PR8 head,
 apply the main→M1 production/test delta with git apply --check, run synthetic tests.
 This changes no original refs, creates no merge commit and is not deployed API
 qualification or CI. Any later base/head change needs new applicable evidence.
-No GitHub CI pass is inferred from PR8; the PR9-based stack currently lacks that
-workflow. No workflow/settings/protection were altered to force a green check.
+No workflow/settings/protection were altered to force a green check.
 
-Final main/PR9-based source:32 new focused tests,329 related tests and2307 full
-Flutter tests passed (0 failed,0 skipped), all exit0. flutter analyze --no-pub
-reports no issues; git diff --check clean. Latest production source commit:
-ee284b14db2e50eb7525ba469779b722ae1dcb29. Documentation-only closeout follows.
+> **Historical source evidence (pre-reconciliation, 2026-11-14, PR9-based):**
+> Final main/PR9-based source: 32 new focused tests, 329 related tests and **2307**
+> full Flutter tests passed (0 failed, 0 skipped), all exit 0. flutter analyze --no-pub
+> reports no issues; git diff --check clean. Latest production source commit:
+> ee284b14db2e50eb7525ba469779b722ae1dcb29.
+> Final F8 source assembly: archive a14cd11185816e18befcb90943563346cec5573f +
+> main→ee284b14 app delta, clean patch check, then full **2395** passed (0 failed,
+> 0 skipped), exit 0. These counts reflect the original PR9-based source state and are
+> retained as audit history only.
 
-Final F8 source assembly: archive a14cd11185816e18befcb90943563346cec5573f +
-main→ee284b14 app delta, clean patch check, then full2395 passed (0 failed,
-0 skipped), exit0. Repository refs were unchanged. The package/lockfile is
-unchanged between bases; cached host dependencies/assets were reused. This is
-synthetic source compatibility, not a clean native build or actual Backend E2E.
+> **Current CI evidence (reconciled onto main, 2026-11-28):**
+> Pre-documentation-fix reconciled source HEAD: e5fc2ecb4e57747bb3bc20c671dde395dfc6b655.
+> Previous synthetic merge: 66a871b86d8bb38a21cd7258db75680935d2bf22.
+> Backend Core run 45384066428 — 1195 passed.
+> Backend B3 run 45384066579 — 1195 passed.
+> Backend B4-B5 run 45384066619 — 1195 passed.
+> Flutter source verification run 45384066493 — **2422** passed on PR head and
+> synthetic merge.
+> Flutter F8 source gate run 45384067226 — **2422** passed on current PR head and merge.
+> Toolchain: Flutter 3.44.8, Dart 3.12.2, DevTools 2.57.0.
+> Fresh CI on the new documentation HEAD is required before merge.
 
 ## E. Git delivery
 
-Two initial logical source groups: fa6e674 (Home/clinician priority) and0dc49a5
+Two initial logical source groups: fa6e674 (Home/clinician priority) and 0dc49a5
 (completion consistency/uncertain refresh/UTC expiry). The final unsupported-urgent
-refinement, documentation commit, exact full SHAs, normal push and draft PR are
-recorded in delivery. Draft target is codex/flutter-m1-home-observation-readback,
-not main; no changes are committed/pushed to PR6/7/8/9 or main.
+refinement and source commits are recorded in delivery. The branch was subsequently
+reconciled onto `main` (2abe15ecd3a08099096953d45b489a85373864b2) and **targets
+main directly**. No changes were committed/pushed to PR6/7/8/9 or to main itself.
+
+> **Reconciliation status (2026-11-28):** Branch is 0 commits behind main.
+> Pre-documentation-fix reconciled source HEAD:
+> e5fc2ecb4e57747bb3bc20c671dde395dfc6b655. This documentation commit is a
+> separate follow-on; the new PR HEAD after this commit supersedes e5fc2ec as the
+> merge-readiness reference. Fresh CI on the new documentation HEAD is required
+> before merge.
 
 ## F. Exact remaining M1 dependencies
 
@@ -152,7 +179,7 @@ not main; no changes are committed/pushed to PR6/7/8/9 or main.
 2. **B versioned approved-document rollout — BLOCKED — PRODUCT/POLICY DECISION.**
    Approved content/URL/hash/version/format and coordinated compatible release are
    still required. Verified-document Flutter source already exists in PR7/8 but
-   is not silently copied or activated in this PR9 stack. Owner/Hussam own release;
+   is not silently copied or activated in this branch. Owner/Hussam own release;
    the source-assembly compatibility check is an integration aid, not activation.
 3. **A/B/G/I real runtime qualification — BLOCKED — DEVICE/PROVIDER.** Real Google
    OAuth, physical-device/lifecycle/accessibility/performance and target Backend
