@@ -1,3 +1,39 @@
+# M1 remaining Flutter engineering — 2026-11-14 [Updated 2026-11-28: reconciliation doc refresh]
+
+> **Reconciliation note (2026-11-28):** codex/flutter-m1-remaining-implementation has
+> been reconciled onto `main` (2abe15ecd3a08099096953d45b489a85373864b2) and is
+> 0 commits behind. It now targets `main` directly, not PR9. The pre-documentation-fix
+> reconciled source HEAD was e5fc2ecb4e57747bb3bc20c671dde395dfc6b655. Fresh CI on
+> the new documentation HEAD is required before merge.
+>
+> **Verified CI evidence (on reconciled source HEAD e5fc2ec):**
+> Backend Core run 45384066428 — 1195 passed.
+> Backend B3 run 45384066579 — 1195 passed.
+> Backend B4-B5 run 45384066619 — 1195 passed.
+> Flutter source verification run 45384066493 — 2422 passed on PR head and synthetic merge.
+> Flutter F8 source gate run 45384067226 — 2422 passed on current PR head and merge.
+> Toolchain: Flutter 3.44.8, Dart 3.12.2, DevTools 2.57.0.
+> Previous synthetic merge: 66a871b86d8bb38a21cd7258db75680935d2bf22.
+
+Five concrete new source gaps are addressed: current Home action authority,
+clinician guidance visibility, cross-projection measurement consistency,
+uncertain-write Home freshness and UTC-day view expiry.
+Source commits fa6e674, 0dc49a5, ee284b1. Exact Git delivery is recorded in
+M1_COMPLETE_FLUTTER_IMPLEMENTATION_REPORT.md/delivery.
+
+> **Historical evidence (pre-reconciliation, retained for audit):** At the time of
+> original source implementation (2026-11-14, stacked on PR9 head
+> 83e00a019689b1ff55dc4dc959ab860f9b60c781): new 32 tests; related 329 and full
+> **2307** passed, analyzer clean. Final temporary F8 source assembly passed **2395**
+> tests without modifying original refs. These counts reflect the original PR9-based
+> source state and are superseded by the 2422-pass CI evidence above.
+
+Expanded structured fields and approved policy rollout remain blocked; real
+OAuth/device/live Backend/clinical/production qualification is not claimed.
+M1 overall is PARTIAL, not CLOSED. No Backend/native/Tester/provider activation.
+
+---
+
 # Master Plan M1 Home observation readback — 2026-11-14
 
 Master Plan v1.0 supplied by Amr is retained in
