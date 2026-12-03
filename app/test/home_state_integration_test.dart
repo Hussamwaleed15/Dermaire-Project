@@ -122,6 +122,7 @@ class Fixture {
     clinical: state.clinical,
     observations: state.observations,
     hasExperiment: state.home.current?['experiment'] != null,
+    observationStatus: state.home.observationStatus,
   );
 }
 
@@ -150,10 +151,13 @@ Future<void> mount(
 }
 
 Future<void> reveal(WidgetTester t, Finder finder) async {
+  // Home can span many viewports at 200% text; keep discovery bounded while
+  // reaching controls after the clinical guidance and independent status cards.
   await t.scrollUntilVisible(
     finder,
-    200,
+    400,
     scrollable: find.byType(Scrollable).first,
+    maxScrolls: 100,
   );
   await t.pumpAndSettle();
 }
@@ -199,7 +203,8 @@ void main() {
           f.state.observations.phase = ObservationPhase.uncertain;
         }
         expect(f.next.action, switch (scenario) {
-          'history' => HomeAction.history,
+          // A historical row cannot establish today's completion.
+          'history' => HomeAction.observe,
           'experiment' => HomeAction.experiment,
           'urgent' || 'engine_review' => HomeAction.safety,
           'clinician' => HomeAction.clinician,
@@ -714,6 +719,20 @@ void main() {
       final f = Fixture();
       if (scenario == 'history') {
         f.history.data = [ObservationRecord.fromApi(o.record(), owner: 'a')];
+        f.home.data['observation_status'] = {
+          'schema_version': 1,
+          'day_basis': 'UTC',
+          'today_completed': true,
+          'recent': [
+            {
+              'id': 'server-record',
+              'created_at': f.home.data['as_of'],
+              'time_of_day': 'Morning',
+              'kind': 'report_only',
+              'measurement_available': false,
+            },
+          ],
+        };
       }
       if (scenario == 'experiment') f.home.data = h.snapshot();
       if (scenario == 'urgent') f.clinical.status = 'urgent';
@@ -840,16 +859,18 @@ void main() {
               await mount(t, f, dark: dark, scale: scale, reduced: reduced);
               final semantics = t.ensureSemantics();
               await reveal(t, find.byKey(const Key('homePersonalStatus')));
-              final transition = t.widget<AnimatedSize>(
-                find.descendant(
-                  of: find.byKey(const Key('homePersonalStatus')),
-                  matching: find.byType(AnimatedSize),
-                ),
+              final transition = find.descendant(
+                of: find.byKey(const Key('homePersonalStatus')),
+                matching: find.byType(AnimatedSize),
               );
-              expect(
-                transition.duration,
-                reduced ? Duration.zero : const Duration(milliseconds: 180),
-              );
+              if (reduced) {
+                expect(transition, findsNothing);
+              } else {
+                expect(
+                  t.widget<AnimatedSize>(transition).duration,
+                  const Duration(milliseconds: 180),
+                );
+              }
               expect(
                 Theme.of(
                   t.element(find.byKey(const Key('homePersonalStatus'))),

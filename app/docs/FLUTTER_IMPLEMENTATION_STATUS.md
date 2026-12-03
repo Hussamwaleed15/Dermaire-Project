@@ -1,3 +1,55 @@
+# M1 remaining Flutter engineering — 2026-11-14 [Updated 2026-11-28: reconciliation doc refresh]
+
+> **Reconciliation note (2026-11-28):** codex/flutter-m1-remaining-implementation has
+> been reconciled onto `main` (2abe15ecd3a08099096953d45b489a85373864b2) and is
+> 0 commits behind. It now targets `main` directly, not PR9. The pre-documentation-fix
+> reconciled source HEAD was e5fc2ecb4e57747bb3bc20c671dde395dfc6b655. Fresh CI on
+> the new documentation HEAD is required before merge.
+>
+> **Verified CI evidence (on reconciled source HEAD e5fc2ec):**
+> Backend Core run 45384066428 — 1195 passed.
+> Backend B3 run 45384066579 — 1195 passed.
+> Backend B4-B5 run 45384066619 — 1195 passed.
+> Flutter source verification run 45384066493 — 2422 passed on PR head and synthetic merge.
+> Flutter F8 source gate run 45384067226 — 2422 passed on current PR head and merge.
+> Toolchain: Flutter 3.44.8, Dart 3.12.2, DevTools 2.57.0.
+> Previous synthetic merge: 66a871b86d8bb38a21cd7258db75680935d2bf22.
+
+Five concrete new source gaps are addressed: current Home action authority,
+clinician guidance visibility, cross-projection measurement consistency,
+uncertain-write Home freshness and UTC-day view expiry.
+Source commits fa6e674, 0dc49a5, ee284b1. Exact Git delivery is recorded in
+M1_COMPLETE_FLUTTER_IMPLEMENTATION_REPORT.md/delivery.
+
+> **Historical evidence (pre-reconciliation, retained for audit):** At the time of
+> original source implementation (2026-11-14, stacked on PR9 head
+> 83e00a019689b1ff55dc4dc959ab860f9b60c781): new 32 tests; related 329 and full
+> **2307** passed, analyzer clean. Final temporary F8 source assembly passed **2395**
+> tests without modifying original refs. These counts reflect the original PR9-based
+> source state and are superseded by the 2422-pass CI evidence above.
+
+Expanded structured fields and approved policy rollout remain blocked; real
+OAuth/device/live Backend/clinical/production qualification is not claimed.
+M1 overall is PARTIAL, not CLOSED. No Backend/native/Tester/provider activation.
+
+---
+
+# Master Plan M1 Home observation readback — 2026-11-14
+
+Master Plan v1.0 supplied by Amr is retained in
+DERMAIRE_PROJECT_MASTER_PLAN_HANDOFF.md. Current reconciliation and first slice:
+MASTER_PLAN_RECONCILIATION_M1_HOME.md. Dedicated branch codex/flutter-m1-home-observation-readback starts at main
+b995873f, the earliest base containing its dependencies; PR6/7/8 remain untouched. Home now reads
+the existing observation_status contract independently of measured completion and
+baseline; missing legacy projection stays unavailable, malformed data fails closed.
+This bounded Flutter implementation is not full M1/product/device/production completion.
+Verified on the main-based branch:21 new focused tests,215 related,2275 full
+passed (0 failed/0 skipped), analyzer/diff clean. PR8-stack compatibility run2363
+passed. Commit/draft PR are recorded in the delivery report.
+The F7/F6 sections below remain historical and do not override newer F8/M1 source.
+
+---
+
 # Current F7 Flutter checkpoint — 2026-10-20
 
 Supersedes older remaining-reader/client-grant claims below. Start
@@ -209,3 +261,12 @@ Android runtime BLOCKED no SDK/AVD. Secure restart recovery still PARTIAL/BLOCKE
 specific native approval/device storage qualification; no persistence claim.
 The earlier inference that no iOS simulator exists is superseded by direct simctl
 inventory and successful execution. No tracked native/backend/Tester change.
+
+
+## Product Master Plan M5 — 14 November 2026
+
+Distinct from historical F6-M M5 above; prior M1–M4 and QA statuses are unchanged and remain on their own open PR stacks. M5 source94ca238ec5497caa4f5f6a9ce27d5047aa56ec83 on dedicated codex/flutter-m5-complete-implementation, stacked on PR7@5d855b499f73866ba6894fe67f950e81ec1b6e51 (PR6 ancestry). Draft PR14: https://github.com/Hussamwaleed15/Dermaire-Project/pull/14. No push to main/other PR branches.
+
+Six demonstrated safely code-addressable gaps completed: bounded ordered inbox/read revision integrity; truthful typed transport attempts; settings/withdrawal original unknown retention; app-read original CAS retention; memory-only draft/freshness/inert availability disclosure; independent optional-history error/retry. Existing domain recovery readers and owner/session/role/Safety/consent guards preserved.27 focused,424 related,2353 full host tests passed; analyzer no issues; diff check clean. Disposable exact M5+PR10/11/12/13 full counts2406/2380/2384/2383; PR8+M5=2369; all analyzer/test exits0. These are source compatibility, not merged/live/device qualification.
+
+Six original requirements: inbox/preferences source VERIFIED; consent/scheduling current contract VERIFIED but live worker/provider unqualified; device registration and real delivery BLOCKED DEVICE/PROVIDER; secure memory-only views/drafts verified, persistent cache PARTIAL product/security/device approval; original recovery PARTIAL missing notification/settings durable attempt proof. SQLCipher/SecureRecoverySession remain qualification-only, not production composed. No native/Backend/Tester/provider/dependency/workflow/production edits or activation. M5 Flutter safe source implementation COMPLETE (6/6); product milestone PARTIAL/PENDING FORMAL CLOSURE; independent QA PENDING SALMA REVIEW. See M5_COMPLETE_FLUTTER_IMPLEMENTATION_REPORT.md and M5_EXTERNAL_DEPENDENCIES.md. M6 not started.
