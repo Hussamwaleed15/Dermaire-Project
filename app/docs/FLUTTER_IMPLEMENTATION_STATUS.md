@@ -270,6 +270,22 @@ Flutter supported source COMPLETE; product M4 remains PENDING FORMAL CLOSURE / P
 
 Final product-M4 disposable compatibility: PR10+M4=2337, PR11+M4=2311, PR12+M4=2315, PR8+M4=2372 full tests passed (each0failed/0skipped,exit0), exact source patch applied cleanly with identical lockfile. Source compatibility only; no original refs modified.
 
+> **Product M4 reconciliation evidence — 3 December 2026:** PR13 was merged
+> locally with current `main@023a66b1a6eb156acde65b1f8cd137c6f3e245b4`
+> without rewriting ancestry. Reconciliation
+> `7d0e2ec38cffdbfa3afbfea450cbfc6fc853eea4` has the historical PR13 head
+> `00294d31235b46af49e622b0380227c0bb8b241b` and current main as its two
+> parents. The existing Product M5 status below remains authoritative and was
+> preserved during the single documentation append conflict. The exact
+> reconciled source passed 121/121 targeted and 2,510/2,510 full Flutter tests;
+> its 14-file M4 delta is 1,161 additions/116 deletions and diff-check clean.
+> Direct local Dart CLI analysis completed on Flutter 3.47.4/Dart 3.13.3 with
+> zero errors, three warnings and zero infos. All three warnings are in unchanged
+> messaging/plans blobs identical to main and are not introduced by PR13. No
+> local pinned Flutter 3.44.8/Dart 3.12.2 checkout was available; fresh PR CI on
+> that configured toolchain remains mandatory. This is source evidence only,
+> not live/device/provider/production/clinical/QA or formal milestone approval.
+
 ## Product Master Plan M5 — 14 November 2026
 
 Distinct from historical F6-M M5 above; prior M1–M4 and QA statuses are unchanged and remain on their own open PR stacks. M5 source94ca238ec5497caa4f5f6a9ce27d5047aa56ec83 on dedicated codex/flutter-m5-complete-implementation, stacked on PR7@5d855b499f73866ba6894fe67f950e81ec1b6e51 (PR6 ancestry). Draft PR14: https://github.com/Hussamwaleed15/Dermaire-Project/pull/14. No push to main/other PR branches.

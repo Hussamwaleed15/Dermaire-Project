@@ -140,3 +140,39 @@ M5 — Preferences, Notifications & Offline Recovery: reconcile existing prefere
 **Independent QA:** PENDING SALMA REVIEW
 
 **Product milestone M4:** PENDING FORMAL CLOSURE
+
+## J. 3 December 2026 reconciliation evidence
+
+This section supplements, and does not rewrite, the historical implementation
+evidence above. PR13 was reconciled with current `main` by a normal ancestry-
+preserving merge. The reconciled source checkpoint is
+`7d0e2ec38cffdbfa3afbfea450cbfc6fc853eea4`, with parents
+`00294d31235b46af49e622b0380227c0bb8b241b` (the historical PR13 head) and
+`023a66b1a6eb156acde65b1f8cd137c6f3e245b4` (current `main`). The only merge
+conflict was an append overlap in `FLUTTER_IMPLEMENTATION_STATUS.md`; both the
+Product M4 and already-merged Product M5 status records were preserved.
+
+The reconciled incremental scope remains the intended 14 Product-M4 files:
+1,161 additions and 116 deletions relative to `main`. It contains no backend,
+workflow, dependency/lockfile, generated, native, provider or production
+changes. `git diff --check` is clean. Previously completed validation on this
+exact reconciliation is 121/121 targeted M4 tests and 2,510/2,510 full Flutter
+tests, with no failures or skips.
+
+Local analyzer diagnosis used the direct Dart CLI, independently of an editor
+or IDE LSP transport. Local Flutter is 3.47.4 and Dart is 3.13.3. The command
+`dart analyze --format machine` completed reliably and reported zero errors,
+three warnings and zero infos. The warnings are
+`unawaited_return_in_try_block` in `messaging_controller.dart` (line 278) and
+`plan_controller.dart` (lines 584 and 795). Both file blobs are byte-identical
+to current `main`, so none belongs to PR13. The analyzer's warning exit is 2;
+there was no analysis-server crash. No stale analysis-server process was found,
+and no local pinned Flutter 3.44.8 / Dart 3.12.2 checkout was available. Fresh
+PR CI must therefore independently analyze the final head and synthetic merge
+on its configured Flutter 3.44.8 / Dart 3.12.2 toolchain before merge.
+
+These results qualify only the repository's supported synthetic Flutter source
+scope. They do not qualify live endpoints, physical-device lifecycle, provider
+or production configuration, clinical accuracy or causation, formal rollout,
+independent QA, or Product M4 closure. The external dependencies and ownership
+boundaries in this report and `M4_EXTERNAL_DEPENDENCIES.md` remain unchanged.
