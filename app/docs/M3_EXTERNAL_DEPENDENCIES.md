@@ -1,6 +1,6 @@
 # M3 external dependencies — owner-specific handoff
 
-14 November2026. Read-only source qualification; no Backend issue/message, service request, deployment or policy activation was performed.
+Originally recorded 14 November 2026; reconciled 3 December 2026 against `origin/main` `bbb58a6091867fb55afb62860be1ff20da75dfa4`. Read-only/synthetic source qualification only; no Backend issue/message, service request, deployment, provider activation or policy activation was performed. Repository compatibility and passing host tests are not physical-device, live-backend, AI-provider/model, clinical, production, or formal approval evidence.
 
 ## Hussam — existing PSM/assistance live compatibility
 
@@ -30,4 +30,4 @@ Any durable conversational memory, proactive scheduler, new engagement cadence, 
 
 ## Amr / Salma — external qualification
 
-Run actual Android/iOS background/foreground/termination, native privacy and accessibility journeys, including expired sessions, account switch, slow/partial PSM, new clinician guidance and uncertain operations. Independently review current warning precedence and clear stale labels. Synthetic tests cannot validate provider performance, clinical safety or production. Formal M3 closure remains pending Salma/authorized owner approval.
+Run actual Android/iOS background/foreground/termination, native privacy and accessibility journeys, including expired sessions, account switch, slow/partial PSM, new clinician guidance and uncertain operations. Independently review current warning precedence and clear stale labels. Synthetic tests cannot validate provider performance, clinical safety or production. Formal M3 closure remains external to this source validation and requires the authorized owners' actual review; no approval is inferred here.

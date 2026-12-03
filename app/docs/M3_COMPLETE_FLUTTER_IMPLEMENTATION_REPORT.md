@@ -1,8 +1,19 @@
 # M3 — PSM, Understand & Contextual Learning
 
-14 November2026. Flutter implementation evidence for Amr; independent QA belongs to Salma. Product M3 is not QA-M3 or Flutter F3. No clinical, production or formal milestone approval is asserted.
+Original implementation evidence was recorded on 14 November 2026. This report was reconciled on 3 December 2026. Product M3 is not QA-M3 or Flutter F3. No clinical, production or formal milestone approval is asserted.
 
-## A. Verified source and base
+## Current reconciliation evidence — 3 December 2026
+
+- Authoritative `origin/main`: `bbb58a6091867fb55afb62860be1ff20da75dfa4`.
+- Historical PR12 head before reconciliation: `a467bc533bf35966c4598da023eaf4835a703d03`.
+- Normal ancestry-preserving reconciliation merge: `7733d01ca73de30ecf1d918ac46aa0074376690a`; parents are the historical PR12 head and current main above.
+- Incremental PR scope against current main remains exactly 12 M3-owned files: these three M3 documents; PSM controller/model/screen plus `psm_sources.dart` and `psm_source_view.dart`; three assistance files; and `test/m3_completion_test.dart`. No backend, workflow, dependency, lock, native, generated, provider, production, tester, or unrelated source is PR-owned.
+- Current local toolchain is Flutter 3.47.4 / Dart 3.13.3, newer than CI's pinned Flutter 3.44.8 / Dart 3.12.2.
+- Current focused result: 31 passed, 0 failed, 0 skipped. Current full result: 2480 passed, 0 failed, 0 skipped. `dart analyze`: 0 errors, 3 warnings, 0 infos; all three warnings are pre-existing current-main findings outside PR12 (`messaging_controller.dart` and `plan_controller.dart`). `git diff --check` is clean.
+- Current main contains active GitHub Actions workflows. Fresh PR-head and synthetic-merge runs must be used for CI evidence; historical runs for `a467bc53` or earlier evidence are not current CI proof.
+- Validation is repository-contract and synthetic-host evidence only. It does not qualify physical devices, live backend/OAuth, an AI model/provider, clinical safety or efficacy, production deployment, or formal milestone approval.
+
+## A. Historical source and base (14 November 2026)
 
 Repository Hussamwaleed15/Dermaire-Project; fetched origin before coding. Main/base: `b995873f2b76e0c37a08f23fbf40322174aba6fe`.
 
@@ -15,7 +26,7 @@ Repository Hussamwaleed15/Dermaire-Project; fetched origin before coding. Main/b
 |10|Open Draft|`32cd9f9e062b8b7bf915658af13015e5d685533f`|PR9 `83e00a019689b1ff55dc4dc959ab860f9b60c781`|
 |11|Open Draft|`187a0a346766e013502e2aaf7788f5b227698cc9`|main `b995873f2b76e0c37a08f23fbf40322174aba6fe`|
 
-Fresh GitHub PR metadata confirmed these refs, rather than assuming task-history SHAs. Branch `codex/flutter-m3-complete-implementation`, based on main. Main already contains every required PSM/contextual/clinical dependency. Return journey changes are scoped to the existing PSM route, not a duplicate Home priority engine. PR10 Home authority, PR11 measurements and PR6–8 authority are independent stacks; none silently copied or altered.
+The table above is retained only as historical implementation evidence; those PR states and dependency relationships must not be read as current. Branch `codex/flutter-m3-complete-implementation` has since been reconciled with current main. Return journey changes remain scoped to the existing PSM route, not a duplicate Home priority engine.
 
 Canonical Master Plan v1.0 (12Nov2026) read from PR10's app/docs/DERMAIRE_PROJECT_MASTER_PLAN_HANDOFF.md, absent on main; app/AGENTS.md applies. Source/contracts inspected: backend/app/api/v1/personal_skin_model.py, schemas/personal_skin_model.py and contextual_ai.py, services/personal_skin_model_v2.py, evidence_freshness.py, contextual_ai.py, product_intelligence.py and Agent defaults/broker; actual Flutter PSM/assistance/clinical/Agent and lifecycle code/tests. Versions: personal-skin-model-2.0/schema2/psm-v2.0; contextual-ai-1.0/context-1.0; freshness schema1 (unknown is a supported state). No live API inspection.
 
@@ -66,6 +77,8 @@ Existing PSM endpoint/version/owner checks; observation/measurement/experiment p
 
 ## D. Validation
 
+The command table and compatibility-assembly counts immediately below are historical 14 November evidence. They are preserved for provenance and superseded for current readiness by the 3 December reconciliation evidence at the top of this report.
+
 Flutter3.44.8, Dart3.12.2, framework058e0af2c2b57e369d905a03ac9748b0ebf543c6. Synthetic HTTP guards/fixtures only; no live patient/OAuth/provider/clinical requests.
 
 | Command (from app) | Result | Exit |
@@ -80,7 +93,7 @@ New tests use production parsers/controllers/widgets; no existing test removed/w
 
 Disposable compatibility assemblies: archive exact PR10/PR11/PR8, apply only main→M3 app diff with clean patch checks; pubspec/lock identical; cached host dependencies. Original refs untouched. Final exact-source full tests: PR10+M3 **2338 passed**, PR11+M3 **2312 passed**, PR8+M3 **2373 passed**, each0 failed/0 skipped, exit0, using `flutter test --no-pub --reporter expanded`. The nullable context correction is included. CI final delivery details recorded in supplement. Passing synthetic assemblies is source compatibility, not live Backend, physical devices or clinical qualification.
 
-Main has no active .github/workflows. Inspect actual new PR head/merge runs after creation; do not reuse PR8 CI. No M3 CI success asserted without an actual run. No production build/deploy, dependency/native/Tester/provider/policy/Backend edits.
+Historical note: the original base had no active `.github/workflows`. Current main does have active Actions workflows. Inspect fresh runs for the final reconciled PR head and current synthetic merge; do not reuse historical PR8 or pre-reconciliation PR12 runs. No production build/deploy, dependency/native/Tester/provider/policy/Backend edits are introduced by PR12.
 
 ## E. Git delivery
 
@@ -128,9 +141,9 @@ M4 — Routine, Products, Adherence & Experiments: reconcile actual existing int
 
 **Focused tests:** PASS —31 new,340 related
 
-**Full Flutter tests:** PASS —2285
+**Full Flutter tests:** CURRENT PASS —2480 (historical pre-reconciliation count: 2285)
 
-**Flutter analyze:** PASS —no issues
+**Dart analyze:** CURRENT —0 errors,3 pre-existing warnings,0 infos; no PR12-owned finding
 
 **Git delivery:** see final delivery supplement
 

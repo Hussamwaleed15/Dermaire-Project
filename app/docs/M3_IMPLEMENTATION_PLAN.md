@@ -1,8 +1,10 @@
-# M3 implementation checkpoint —14 November2026
+# M3 implementation checkpoint — historical plan (14 November 2026)
 
-Base main b995873f2b76e0c37a08f23fbf40322174aba6fe, freshly fetched. PR6–8,9–10,11 remain separate open stacks. All required PSM/contextual assistance/clinical source exists on main. Return experience is scoped to the existing PSM route, not a duplicate Home priority engine; no M1/M2/F8 code imported.
+> Historical planning record. The base and PR-state statements below describe the original implementation context and are not current repository status.
 
-Read canonical Master Plan v1 from PR10 (not yet on main), app/AGENTS.md, PSM2 projection/enrichment/freshness and contextual-ai request/response/provider contracts. Reconcile seven M3 requirements in final report.
+The original base was `b995873f2b76e0c37a08f23fbf40322174aba6fe`. At that time PR6–11 were treated as separate stacks. On 3 December 2026 PR12 was reconciled by a normal ancestry-preserving merge with `origin/main` `bbb58a6091867fb55afb62860be1ff20da75dfa4`; reconciliation commit `7733d01ca73de30ecf1d918ac46aa0074376690a` has parents `a467bc533bf35966c4598da023eaf4835a703d03` and `bbb58a6091867fb55afb62860be1ff20da75dfa4`. Current main already incorporates the relevant later Flutter work, including active Actions workflows. Return experience remains scoped to the existing PSM route, not a duplicate Home priority engine.
+
+Historically, the canonical Master Plan v1 was read from PR10 before that work reached main, together with app/AGENTS.md and the PSM2/contextual-assistance contracts. Current compatibility was rechecked against the reconciled main contracts.
 
 Demonstrated gaps to close:
 1. Supported daily-context, routine and product projection absent from PSM presentation; add bounded typed read-only source sections, partial failures independent of Safety.
