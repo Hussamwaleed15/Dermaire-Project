@@ -4,19 +4,36 @@ Implementation evidence, 14 November 2026. Amr's Flutter feature branch; indepen
 
 ## A. Verified source and dependency choice
 
-Repository: Hussamwaleed15/Dermaire-Project. Main/base: `b995873f2b76e0c37a08f23fbf40322174aba6fe`.
+> **Reconciliation update (2026-12-03):** `codex/flutter-m2-complete-implementation`
+> has been reconciled onto `main` (`52d32e08946b6de5c38ed1c511f1a877c14e640e`, 0 commits
+> behind) via normal ancestry-preserving merge `4788f36d985e42f72240d938359ddd907804ec6e`.
+> Prior pre-reconciliation PR #11 HEAD: `3b086d9b6067d2a320a6272f3913cbea9864eb8e`
+> (historical, superseded). PRs #6, #7, #8, #14, #9, and #10 are all **merged and
+> closed** into `main` `52d32e08946b6de5c38ed1c511f1a877c14e640e`. Fresh GitHub CI on
+> the new documentation HEAD is required before merge.
 
-| PR | State | Head | Base |
-|---|---|---|---|
-| 6 | Open | `25b0e1f9e04861c98736894d1b31fb02933142cb` | main `b995873f2b76e0c37a08f23fbf40322174aba6fe` |
-| 7 | Open | `5d855b499f73866ba6894fe67f950e81ec1b6e51` | PR6 `25b0e1f9e04861c98736894d1b31fb02933142cb` |
-| 8 | Open | `a14cd11185816e18befcb90943563346cec5573f` | PR7 `5d855b499f73866ba6894fe67f950e81ec1b6e51` |
-| 9 | Open Draft | `83e00a019689b1ff55dc4dc959ab860f9b60c781` | main `b995873f2b76e0c37a08f23fbf40322174aba6fe` |
-| 10 | Open Draft | `32cd9f9e062b8b7bf915658af13015e5d685533f` | PR9 `83e00a019689b1ff55dc4dc959ab860f9b60c781` |
+Repository: Hussamwaleed15/Dermaire-Project.
+Current reconciled base (`main`): `52d32e08946b6de5c38ed1c511f1a877c14e640e`.
+Branch: `codex/flutter-m2-complete-implementation`, targeting `main` (PR #11, open, non-draft).
 
-Verified via fresh GitHub metadata during execution, not assumed from task SHAs. Branch: `codex/flutter-m2-complete-implementation`, targeting main. All required camera, capture, measurement, private-image and clinical-plan dependencies already exist on main. PR9/10 Home projections and PR6/7/8 authority changes are not dependencies of this read-only history/owner navigation. Neither stack is silently imported, rewritten or activated.
+> **HISTORICAL / PRE-RECONCILIATION snapshot (2026-11-14, retained for audit only):**
+> At initial M2 implementation start, `main` was `b995873f2b76e0c37a08f23fbf40322174aba6fe`
+> and PRs #6–10 were separate open/draft branches:
+>
+> | PR | Historical State (2026-11-14) | Historical Head | Historical Base |
+> |---|---|---|---|
+> | 6 | Open (now merged) | `25b0e1f9e04861c98736894d1b31fb02933142cb` | main `b995873f2b76e0c37a08f23fbf40322174aba6fe` |
+> | 7 | Open (now merged) | `5d855b499f73866ba6894fe67f950e81ec1b6e51` | PR6 `25b0e1f9e04861c98736894d1b31fb02933142cb` |
+> | 8 | Open (now merged) | `a14cd11185816e18befcb90943563346cec5573f` | PR7 `5d855b499f73866ba6894fe67f950e81ec1b6e51` |
+> | 9 | Open Draft (now merged) | `83e00a019689b1ff55dc4dc959ab860f9b60c781` | main `b995873f2b76e0c37a08f23fbf40322174aba6fe` |
+> | 10 | Open Draft (now merged) | `32cd9f9e062b8b7bf915658af13015e5d685533f` | PR9 `83e00a019689b1ff55dc4dc959ab860f9b60c781` |
+>
+> All required camera, capture, measurement, private-image, and clinical-plan dependencies
+> already existed on `main`, and PR11 does not alter or reactivate unrelated PR6–10 features.
 
-The canonical Master Plan was read from PR9/10 (`app/docs/DERMAIRE_PROJECT_MASTER_PLAN_HANDOFF.md`); it is absent from current main. This report maps §§4–7,9–12,14 to actual code rather than copying the plan onto an unrelated feature branch. App AGENTS.md applies. English-only themes/navigation remain intact.
+The canonical Master Plan (`app/docs/DERMAIRE_PROJECT_MASTER_PLAN_HANDOFF.md`) is now
+present on reconciled `main` (`52d32e08946b6de5c38ed1c511f1a877c14e640e`). This report maps
+§§4–7,9–12,14 to actual M2 code. App AGENTS.md applies. English-only themes/navigation remain intact.
 
 Contracts inspected read-only: `backend/app/api/v1/captures.py`, `measurements.py`, `backend/app/services/measurement.py` and production Flutter plan/controller/image code. Quality `capture-quality-1.0`; method `measurement-1.0`; clinical plan `clinical-plan-1`; comparison job/input `comparison-job-1` / `comparison-input-1`. No live contract calls.
 
@@ -59,31 +76,46 @@ New regression files: `app/test/m2_measurement_history_test.dart` (23), `app/tes
 
 ## D. Validation
 
-Flutter3.44.8 stable, framework `058e0af2c2b57e369d905a03ac9748b0ebf543c6`, Dart3.12.2.
+### Current post-reconciliation validation (2026-12-03, on merge `4788f36d985e42f72240d938359ddd907804ec6e`)
 
-| Command (from app) | Result | Exit |
+Local host toolchain: Flutter 3.47.4 stable, Dart 3.13.3, DevTools 2.60.0. (GitHub CI pins Flutter 3.44.8 / Dart 3.12.2.)
+
+| Command (from `app/`) | Result | Exit |
 |---|---|---|
-| `flutter test --no-pub --reporter expanded test/m2_measurement_history_test.dart test/m2_plan_navigation_test.dart` | 27 passed,0 failed,0 skipped | 0 |
-| `flutter test --no-pub --reporter expanded test/m2_measurement_history_test.dart test/m2_plan_navigation_test.dart test/guided_capture_test.dart test/native_camera_port_test.dart test/private_capture_history_test.dart test/private_capture_image_limits_test.dart test/capture_quality_test.dart test/comparison_architecture_test.dart test/wave_comparison_test.dart test/wave_plans_test.dart` | 404 passed,0 failed,0 skipped | 0 |
-| `flutter test --no-pub --reporter expanded` | 2281 passed,0 failed,0 skipped | 0 |
-| `flutter analyze --no-pub` | No issues | 0 |
+| `flutter test --no-pub test/m2_measurement_history_test.dart test/m2_plan_navigation_test.dart` | 27 passed, 0 failed, 0 skipped | 0 |
+| `flutter test --no-pub` | 2449 passed, 0 failed, 0 skipped | 0 |
+| `dart analyze lib/capture/ lib/plans/plan_ui.dart test/m2_measurement_history_test.dart test/m2_plan_navigation_test.dart` | No issues found | 0 |
+| `dart analyze` (full `app/`) | 0 errors (3 pre-existing Dart 3.13 `unawaited_return_in_try_block` warnings in non-PR11 `lib/messaging/messaging_controller.dart` and `lib/plans/plan_controller.dart`) | 2 (warnings only) |
 | `git diff --check` | Clean | 0 |
 
-Initial widget tests needed real scroll/frame settling because the shared page lazily builds offscreen content; corrected tests now interact with visible controls. An initial related command referenced nonexistent comparison_test.dart; corrected to comparison_architecture_test.dart and reran successfully. No production behavior/assertions weakened to obtain green results.
+Synthetic HTTP remains denied by `test/flutter_test_config.dart` and isolated fixtures; no OAuth, live API, patient, clinical, or provider calls. Dependency, native, Backend, workflow, and Tester changes: none. No production build/deploy.
 
-Synthetic HTTP remains denied by test/flutter_test_config.dart and isolated fixtures; no OAuth/live API/patient/clinical/provider calls. Dependency/native/Backend/Tester changes: none. No production build/deploy.
+### CI status
 
-Compatibility evidence: separate disposable archives of exact PR10 and PR8 heads with main→M2 app delta, clean git-apply checks and identical pubspec/lockfile; shared cached host tooling, no original refs mutated. Both ran `flutter test --no-pub --reporter expanded` with exit0: PR10+M2 **2334 passed**, PR8+M2 **2369 passed**, each0 failed/0 skipped. This is source/test compatibility, not native builds, live Backend compatibility, merge approval or clinical validation.
+Active GitHub Actions workflows now exist on `main` (`flutter-source-verification.yml`, `flutter-f8.yml`, `backend-ci.yml`, `backend-b3-ci.yml`, `backend-b4-b5-ci.yml`).
+- **Pre-reconciliation HEAD `3b086d9b6067d2a320a6272f3913cbea9864eb8e` (HISTORICAL / PRE-RECONCILIATION):** Passed `Backend CI` (`45078625761`), `Backend B3 CI` (`45078625735`), and `Backend B4 B5 CI` (`45078625763`); no Flutter workflows ran on `3b086d9` because `5264f67` predated Flutter CI on `main`.
+- **Reconciled PR11 HEAD (post-documentation commit):** Fresh GitHub CI runs (including `Flutter source verification`, `Flutter F8 source gate`, and Backend suites) are triggered upon push and required before merge. CI tests synthetic host/backend suites only and is not physical-device, live-backend E2E, clinical, or production validation.
 
-CI: main/M2 has no active workflow under .github/workflows. The F8 workflow belongs to the unmerged PR8 stack. Query the actual new head/applicable synthetic merge after Draft PR creation; do not use PR8 green checks as M2 CI qualification. No M2 Actions success is asserted here.
+### HISTORICAL / PRE-RECONCILIATION validation (2026-11-14, retained for audit only)
+
+Executed on initial Flutter 3.44.8 / Dart 3.12.2 before reconciliation onto `main` `52d32e0`:
+- Focused M2 tests: 27 passed, 0 failed, 0 skipped (exit 0).
+- Related suite (`guided_capture_test.dart`, `native_camera_port_test.dart`, `private_capture_history_test.dart`, `private_capture_image_limits_test.dart`, `capture_quality_test.dart`, `comparison_architecture_test.dart`, `wave_comparison_test.dart`, `wave_plans_test.dart` + M2 tests): 404 passed, 0 failed, 0 skipped (exit 0).
+- Full host Flutter suite on pre-reconciliation `main` `b995873`: **2281** passed, 0 failed, 0 skipped (superseded by post-reconciliation **2449** passed).
+- Disposable source-compatibility checks (superseded by actual reconciliation onto `main` `52d32e0`): PR10+M2 **2334** passed, PR8+M2 **2369** passed.
+- Initial widget tests needed real scroll/frame settling because the shared page lazily builds offscreen content; corrected tests interact with visible controls without weakening assertions.
 
 ## E. Git delivery
 
-Branch/base as in A. Source commits:
-- `7d419a2d9f1bcd2c2cf923f3af237fbfa9b42ce3` — feat(flutter): add bounded measurement history and verified capture evidence.
-- `9511825253f16f304ca6bbc5eb7d55b7f31c53a4` — feat(flutter): link patient plans to original capture evidence and history.
+Branch: `codex/flutter-m2-complete-implementation`, targeting `main` (PR #11, open, non-draft).
+Source and documentation history:
+- `7d419a2d9f1bcd2c2cf923f3af237fbfa9b42ce3` — `feat(flutter): add bounded measurement history and verified capture evidence`
+- `9511825253f16f304ca6bbc5eb7d55b7f31c53a4` — `feat(flutter): link patient plans to original capture evidence and history`
+- `187a0a346766e013502e2aaf7788f5b227698cc9` — `docs(flutter): record M2 closure evidence and external qualification gates`
+- `3b086d9b6067d2a320a6272f3913cbea9864eb8e` — `Merge branch 'main' into codex/flutter-m2-complete-implementation` (historical pre-reconciliation HEAD at `5264f6730c53b7a74833f90c4aa9ec7252f97909`)
+- `4788f36d985e42f72240d938359ddd907804ec6e` — `Merge main into codex/flutter-m2-complete-implementation` (normal ancestry-preserving reconciliation with `main` `52d32e08946b6de5c38ed1c511f1a877c14e640e`)
 
-Closeout docs commit, exact remote verification, Draft PR and clean status are recorded in the final delivery supplement. Published as verified local Git identity Amr-A-Abdallah. No other PR branch/main is changed; no force push, merge, approval or milestone closure.
+Published without force push, rebase, squash, or merge to `main`. No other PR branch is modified.
 
 ## F. External handoff
 
@@ -113,15 +145,15 @@ M3 — PSM, Understand & Contextual Learning: reconcile existing PSM v2 and evid
 
 **M2 external blockers:** physical Android/iOS qualification; live Backend/storage/authority compatibility; validated image/comparison model, artifact transport and clinical qualification; coordinated authorized rollout.
 
-**Focused tests:** PASS —27
+**Focused tests:** PASS — 27 (post-reconciliation)
 
-**Full Flutter tests:** PASS —2281
+**Full Flutter tests:** PASS — 2449 (post-reconciliation; historical pre-reconciliation: 2281 / 2334 / 2369)
 
-**Flutter analyze:** PASS —no issues
+**Flutter / Dart analyze:** PASS — 0 issues in PR11 files; 0 errors across `app/`
 
-**Git delivery:** see final delivery supplement
+**Git delivery:** Reconciled onto `main` `52d32e08946b6de5c38ed1c511f1a877c14e640e` (`4788f36d985e42f72240d938359ddd907804ec6e`), followed by documentation refresh
 
-**Draft PR:** see final delivery supplement
+**PR #11 state:** OPEN (non-draft), targeting `main`
 
 **Independent QA:** PENDING SALMA REVIEW
 

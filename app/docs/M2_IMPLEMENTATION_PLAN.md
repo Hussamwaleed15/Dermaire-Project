@@ -1,6 +1,6 @@
-# M2 implementation checkpoint — 14 November 2026
+# M2 implementation checkpoint — 14 November 2026 (Updated 2026-12-03 after reconciliation)
 
-Base: main b995873f2b76e0c37a08f23fbf40322174aba6fe. Capture, private images and clinical plans already exist here. PR6–8 authority and PR9–10 Home changes are independent; do not copy or activate them.
+Current reconciled base: `main` (`52d32e08946b6de5c38ed1c511f1a877c14e640e`, 0 commits behind via reconciliation merge `4788f36d985e42f72240d938359ddd907804ec6e`). Historical origin context (2026-11-14): originally branched from `main` `b995873f2b76e0c37a08f23fbf40322174aba6fe` when PR6–8 and PR9–10 were separate unmerged stacks; PR6–10 and PR14 have since merged into `main`. Capture, private images, clinical plans, and prior merged M1/M5/F8 changes are present on reconciled `main`.
 
 Verified contracts: GET /captures?limit=100 (owner metadata, receipt ordering, no cursor), GET /captures/{id}, GET /measurements/{capture_id} (existing measurements only, 404 is not a zero), authenticated image GET. measurement-1.0 returns two nonclinical fraction proxies, capture-quality-1.0, timestamps, provenance, reason, region, reliability and optional comparison metadata. No new writes or measurement generation.
 
